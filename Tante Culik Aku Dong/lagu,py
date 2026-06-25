@@ -1,0 +1,32 @@
+import time
+import sys  # Make sure sys is imported
+
+def animate_text(text, delay=0.05):
+    for char in text:
+        sys.stdout.write(char)
+        sys.stdout.flush()
+        time.sleep(delay)
+    print()
+
+def sing_lyric(lyric, delay, speed, line_delay=0):
+    time.sleep(delay)
+    animate_text(lyric, speed)
+    time.sleep(line_delay)
+
+def sing_song():
+    lyrics = [
+        ("SUDAH TERBIASA TERJADI TANTEEE...", 0.09),
+        ("TEMAN DATANG KETIKA LAGI BUTUH SAJAAA...", 0.08),
+        ("COBA KALAU LAGI SUSAHHH...", 0.08),
+        ("MEREKA SEMUA MENGHILANGGG...", 0.08),
+        ("TANTEEEE...", 0.08)  
+    ]
+    delays = [0.3, 1.8, 1.5, 1.5, 3.0]  
+    
+    
+    for i in range(len(lyrics)):
+        lyric, speed = lyrics[i]  
+        sing_lyric(lyric, delays[i], speed)
+        
+sing_song()
+
